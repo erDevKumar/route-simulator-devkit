@@ -1,0 +1,21 @@
+# Runs your app through three GPS scenarios on a phone connected to a self-hosted runner.
+# The phone needs Route Simulator from Google Play with "Control from a computer" switched on, once.
+name: Location tests
+on: [workflow_dispatch]
+jobs:
+  gps:
+    runs-on: [self-hosted, android]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global github:erDevKumar/route-simulator-devkit
+      # Build and install your app here.
+      - run: >
+          rsim test routes/checkout.gpx
+          --scenario none --scenario delivery --scenario signal_loss
+          --open com.example.myapp
+          --check "./gradlew connectedDebugAndroidTest"
+          --junit gps-report.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gps-report, path: gps-report.xml }

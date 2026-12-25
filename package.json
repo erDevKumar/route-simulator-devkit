@@ -1,0 +1,13 @@
+{
+  "name": "route-simulator-devkit",
+  "version": "1.0.0",
+  "description": "Drive the Route Simulator Android app from a script, a CI job or an AI assistant: GPS routes, stops, signal loss and a JUnit report over adb.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://simulator.routesmate.com",
+  "bin": { "rsim": "bin/rsim.mjs", "rsim-mcp": "bin/mcp.mjs" },
+  "files": ["bin", "lib", "samples"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "@modelcontextprotocol/server": "2.6.0", "zod": "4.6.7" }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="route-simulator-devkit" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>City loop</name><trkseg>
+<trkpt lat="52.51630" lon="13.37770"/><trkpt lat="52.51660" lon="13.38070"/><trkpt lat="52.51700" lon="13.38420"/><trkpt lat="52.51740" lon="13.38890"/>
+<trkpt lat="52.51560" lon="13.38930"/><trkpt lat="52.51390" lon="13.38960"/><trkpt lat="52.51350" lon="13.38510"/><trkpt lat="52.51320" lon="13.38130"/>
+<trkpt lat="52.51290" lon="13.37770"/><trkpt lat="52.51460" lon="13.37740"/><trkpt lat="52.51630" lon="13.37770"/>
+</trkseg></trk></gpx>
