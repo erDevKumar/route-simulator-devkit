@@ -1,5 +1,7 @@
 # Route Simulator dev kit
 
+[![route-simulator-devkit MCP server](https://glama.ai/mcp/servers/erDevKumar/route-simulator-devkit/badges/score.svg)](https://glama.ai/mcp/servers/erDevKumar/route-simulator-devkit)
+
 Test how your Android app handles GPS, from a script, a CI job or an AI assistant. The kit drives the [Route Simulator](https://simulator.routesmate.com) app on a phone or emulator over `adb`: it plays a route, stops, loses the signal, and writes a JUnit report.
 
 Made by the people who make Route Simulator. The kit is open source (MIT); the app is not.
@@ -58,6 +60,8 @@ Each scenario is one run and one test case. Your check command starts with the r
 ```
 
 Then ask, for example: "Drive this GPX at 50 km/h with a signal loss, open my app and tell me what the position log shows."
+
+The server is also listed on [Glama](https://glama.ai/mcp/servers/erDevKumar/route-simulator-devkit), where you can browse its tools and quality score.
 
 ## Good to know
 
