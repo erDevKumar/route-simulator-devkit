@@ -1,0 +1,43 @@
+name: Test
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm test
+      # Failed run on main/development -> Jira (lorsnexus only; skipped until JIRA_TOKEN secret exists).
+      - name: File Jira ticket on failure
+        if: failure() && (github.ref_name == 'main' || github.ref_name == 'development')
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REF: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          [ -n "$JIRA_TOKEN" ] || { echo "JIRA_TOKEN not set, skipping"; exit 0; }
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          e = os.environ
+          link = lambda u: {"type": "text", "text": u, "marks": [{"type": "link", "attrs": {"href": u}}]}
+          para = lambda *c: {"type": "paragraph", "content": list(c)}
+          txt = lambda t: {"type": "text", "text": t}
+          fields = {"project": {"key": "RSIM"}, "issuetype": {"name": "Task"},
+                    "summary": f"[Engineering/Mobile-Android] Route Simulator: devkit CI failed on {e['REF']}",
+                    "labels": ["team-Engineering", "subteam-Mobile-Android", "src-ci", "fp-ci-devkit-" + e["REF"]],
+                    "description": {"type": "doc", "version": 1, "content": [
+                        para(txt(f"Raised by: CI (GitHub Actions), pushed by {e['ACTOR']}")),
+                        para(txt(f"Branch {e['REF']}, commit {e['SHA']}")), para(txt("Run: "), link(e["RUN_URL"])),
+                        para(txt("Expected: npm ci and npm test pass. Actual: the job failed; see the failing step in the run."))]}}
+          auth = "Basic " + base64.b64encode(f"{e['JIRA_EMAIL']}:{e['JIRA_TOKEN']}".encode()).decode()
+          req = urllib.request.Request("https://lorsnexus.atlassian.net/rest/api/3/issue", method="POST",
+                                       data=json.dumps({"fields": fields}).encode(),
+                                       headers={"Authorization": auth, "Content-Type": "application/json"})
+          print(json.load(urllib.request.urlopen(req, timeout=20))["key"])
+          PY
